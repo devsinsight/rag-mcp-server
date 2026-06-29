@@ -1,0 +1,43 @@
+{
+  "name": "rag-mcp-server",
+  "version": "1.0.0",
+  "description": "RAG MCP Server with Qdrant, FastEmbed and Hono — semantic search over PDF documents",
+  "type": "module",
+  "scripts": {
+    "postinstall": "node scripts/patch-fastembed.mjs",
+    "dev": "tsx watch src/index.ts",
+    "build": "tsup src/index.ts --format esm --dts --out-dir dist --clean",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --config vitest.config.ts",
+    "test:watch": "vitest --config vitest.config.ts",
+    "test:coverage": "vitest run --coverage --config vitest.config.ts",
+    "test:integration": "vitest run --config vitest.integration.config.ts",
+    "test:all": "npm run test && npm run test:integration"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.13.7",
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "@qdrant/js-client-rest": "^1.13.0",
+    "dotenv": "^16.5.0",
+    "fastembed": "^1.14.1",
+    "fetch-to-node": "^2.1.0",
+    "hono": "^4.7.11",
+    "pdf-parse": "^1.1.1",
+    "zod": "^3.25.28"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.29",
+    "@types/pdf-parse": "^1.1.4",
+    "@vitest/coverage-v8": "^4.1.9",
+    "testcontainers": "^12.0.3",
+    "tsup": "^8.5.0",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "vitest": "^4.1.9"
+  },
+  "overrides": {
+    "esbuild": "^0.28.1",
+    "tar": "^7.5.19"
+  }
+}

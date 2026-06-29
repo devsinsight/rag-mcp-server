@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "rag-mcp": {
+      "type": "http",
+      "url": "http://localhost:38080/mcp"
+    }
+  }
+}

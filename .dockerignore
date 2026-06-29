@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.cache/
+coverage/
+.env
+*.log
+
+# Test files are not needed at runtime
+src/__tests__/
+vitest*.config.ts
+
+# PDFs are mounted as a volume — no need to copy them into the image
+.docs/
